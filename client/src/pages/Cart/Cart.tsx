@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getCart, removeFromCart,updateCartQuantity } from "../../services/cartService";
-
+import { Link } from "react-router-dom";
 
 function Cart() {
 
@@ -174,6 +174,14 @@ const handleQuantityChange = async (
     <h2>
       Total: ₹{cart.total}
     </h2>
+
+    <a href="/checkout">
+    <Link to="/checkout">
+    <button>
+    Checkout
+    </button>
+    </Link>
+    </a>
 
 
   </div>

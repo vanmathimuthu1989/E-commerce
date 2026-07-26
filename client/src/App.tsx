@@ -9,6 +9,8 @@ import Orders from "./pages/Orders/Orders";
 import Admin from "./pages/Admin/Admin";
 import Layout from "./components/layout/Layout";
 import ProductDetails from "./pages/ProductDetails/ProductDetails";
+import Checkout from "./pages/Checkout/Checkout";
+import OrderSuccess from "./pages/OrderSuccess/OrderSuccess";
 
 function App() {
   return (
@@ -23,6 +25,8 @@ function App() {
           <Route path="/orders" element={<Orders />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order-success" element={<OrderSuccess />} />
         </Routes>
       </Layout>
     </BrowserRouter>
