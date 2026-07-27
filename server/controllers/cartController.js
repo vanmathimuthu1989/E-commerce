@@ -1,5 +1,5 @@
-const Cart = require("../models/Cart");
-const Product = require("../models/Product");
+import Cart from "../models/Cart.js";
+import Product from "../models/Product.js";
 
 
 // Add product to cart
@@ -285,7 +285,7 @@ const clearCart = async (req, res) => {
     }
 
 };
-module.exports = {
+export{
     addToCart,
     getCart,
     updateCartQuantity,

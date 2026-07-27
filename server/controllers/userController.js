@@ -1,5 +1,5 @@
-const User = require("../models/User");
-const bcrypt = require("bcryptjs");
+import User from "../models/User.js";
+import bcrypt from "bcryptjs";  
 
 
 // Register User
@@ -63,7 +63,7 @@ const registerUser = async(req,res)=>{
 
 };
 
-const jwt = require("jsonwebtoken");
+import jwt from "jsonwebtoken"; 
 
 
 // Login User
@@ -165,7 +165,7 @@ const getProfile = async(req,res)=>{
 };
 
 
-module.exports={
+export{
     registerUser,
     loginUser,
     getProfile      

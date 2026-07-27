@@ -1,5 +1,5 @@
-const Order = require("../models/Order");
-const Cart = require("../models/Cart");
+import Order from "../models/Order.js";
+import Cart from "../models/Cart.js";
 
 const placeOrder = async (req, res) => {
 
@@ -189,7 +189,7 @@ const updateOrderStatus = async (req, res) => {
     }
 
 };
-module.exports = {
+export{
     placeOrder,
     getMyOrders,
     getOrderById,

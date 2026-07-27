@@ -1,4 +1,4 @@
-const Product = require("../models/Product");
+import Product from "../models/Product.js";
 
 // Add Product
 const addProduct = async (req, res) => {
@@ -90,7 +90,7 @@ const deleteProduct = async (req, res) => {
   }
 };
 
-module.exports = {
+export{
   addProduct,
   getProducts,
   getProductById,

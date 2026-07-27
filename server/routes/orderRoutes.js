@@ -1,12 +1,17 @@
 console.log("orderRoutes.js loaded");
-const express = require("express");
-const router = express.Router();
+import express from "express";
 
-const protect = require("../middleware/authMiddleware");
-const admin = require("../middleware/adminMiddleware");
-const {
-    placeOrder, getMyOrders, getOrderById, getAllOrders, updateOrderStatus
-} = require("../controllers/orderController");
+
+import { protect,admin } from "../middleware/authMiddleware.js";
+import {
+    placeOrder,
+    getMyOrders,
+    getOrderById,
+    getAllOrders,
+    updateOrderStatus
+} from "../controllers/orderController.js";
+
+const router = express.Router();
 
 router.post("/", protect, placeOrder);
 router.get("/", protect, getMyOrders);
@@ -15,4 +20,4 @@ router.get("/admin", protect, getAllOrders);
 router.put("/:id/status", protect, admin, updateOrderStatus);
 router.get("/:id", protect, getOrderById);
 
-module.exports = router;
+export default router;

@@ -11,6 +11,11 @@ import Layout from "./components/layout/Layout";
 import ProductDetails from "./pages/ProductDetails/ProductDetails";
 import Checkout from "./pages/Checkout/Checkout";
 import OrderSuccess from "./pages/OrderSuccess/OrderSuccess";
+import AdminDashboard from "./pages/Admin/AdminDashboard";
+import AdminProducts from "./pages/Admin/AdminProducts";
+import AddProduct from "./pages/Admin/AddProduct"; 
+import EditProduct from "./pages/Admin/EditProduct";   
+import AdminOrders from "./pages/Admin/AdminOrders";
 
 function App() {
   return (
@@ -27,6 +32,11 @@ function App() {
           <Route path="/products/:id" element={<ProductDetails />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/order-success" element={<OrderSuccess />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/products" element={<AdminProducts />} />
+          <Route path="/admin/add-product" element={<AddProduct />} />
+          <Route path="/admin/edit-product/:id" element={<EditProduct />} />
+          <Route path="/admin/orders" element={<AdminOrders />} />  
         </Routes>
       </Layout>
     </BrowserRouter>

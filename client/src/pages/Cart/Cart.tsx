@@ -175,13 +175,9 @@ const handleQuantityChange = async (
       Total: ₹{cart.total}
     </h2>
 
-    <a href="/checkout">
     <Link to="/checkout">
-    <button>
-    Checkout
-    </button>
-    </Link>
-    </a>
+  <button>Checkout</button>
+</Link>
 
 
   </div>

@@ -21,7 +21,7 @@ function Navbar() {
       </Link>
 
       <Link to="/orders" style={{ color: "white" }}>
-        Orders
+        My Orders
       </Link>
 
       <Link to="/login" style={{ color: "white" }}>

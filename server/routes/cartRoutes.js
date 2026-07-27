@@ -1,12 +1,17 @@
 console.log("cartRoutes.js loaded");
-const express = require("express");
+
+import express from "express";
+import { protect } from "../middleware/authMiddleware.js";
+import {
+    addToCart,
+    getCart,
+    updateCartQuantity,
+    removeFromCart,
+    clearCart
+} from "../controllers/cartController.js";
+
+
 const router = express.Router();
-
-const protect = require("../middleware/authMiddleware");
-
-const {
-    addToCart,getCart,updateCartQuantity,removeFromCart,clearCart   
-} = require("../controllers/cartController");
 
 
 router.post("/", protect, addToCart);
@@ -16,5 +21,4 @@ router.delete("/:productId", protect, removeFromCart);
 router.delete("/", protect, clearCart);
 
 
-
-module.exports = router;
+export default router;
