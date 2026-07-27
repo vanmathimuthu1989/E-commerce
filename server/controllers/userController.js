@@ -73,8 +73,6 @@ const loginUser = async(req,res)=>{
     try{
 
         const {email,password}=req.body;
-        console.log("Email entered:", email);
-        console.log("Password entered:", password);
 
         // Find user
 
@@ -96,7 +94,6 @@ const loginUser = async(req,res)=>{
             password,
             user.password
         );
-        console.log("Password match:", isMatch);
 
 
         if(!isMatch){
@@ -164,30 +161,45 @@ const getProfile = async(req,res)=>{
 
 };
 
-export const getUsers = async(req,res)=>{
+export const getUsers = async (req, res) => {
 
-    const users = await User.find()
-    .select("-password");
+    // Only admins may list all users
+    if (!req.user || req.user.role !== "admin") {
+        return res.status(403).json({ message: "Admin access required" });
+    }
 
-
-    res.json({
-        users
-    });
+    try {
+        const users = await User.find().select("-password");
+        res.json({ users });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
 
 };
 
 
+export const deleteUser = async (req, res) => {
+    try {
+        // Require authentication (protect middleware should set req.user)
+        if (!req.user) {
+            return res.status(401).json({ message: "Not authenticated" });
+        }
 
-export const deleteUser = async(req,res)=>{
+        // Allow if admin or the user deleting their own account
+        if (req.user.role !== "admin" && req.user._id.toString() !== req.params.id) {
+            return res.status(403).json({ message: "Not authorized to delete this user" });
+        }
 
-    await User.findByIdAndDelete(
-        req.params.id
-    );
+        const deleted = await User.findByIdAndDelete(req.params.id);
 
+        if (!deleted) {
+            return res.status(404).json({ message: "User not found" });
+        }
 
-    res.json({
-        message:"User deleted"
-    });
+        res.json({ message: "User deleted" });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
 
 };
 
