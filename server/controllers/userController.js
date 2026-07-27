@@ -73,8 +73,6 @@ const loginUser = async(req,res)=>{
     try{
 
         const {email,password}=req.body;
-        console.log("Email entered:", email);
-        console.log("Password entered:", password);
 
         // Find user
 
@@ -96,7 +94,6 @@ const loginUser = async(req,res)=>{
             password,
             user.password
         );
-        console.log("Password match:", isMatch);
 
 
         if(!isMatch){
