@@ -1,28 +1,35 @@
 import { useEffect, useState } from "react";
 import { getAllOrders,updateOrderStatus } from "../../services/orderService";
+import { Link } from "react-router-dom";
 
 function AdminOrders() {
 
   const [orders, setOrders] = useState<any[]>([]);
-
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
 
   const fetchOrders = async () => {
 
-    try {
+   try {
 
-      const data = await getAllOrders();
+  const data = await getAllOrders();
 
-        console.log("Admin Orders Response:", data);
+  console.log("Admin Orders Response:", data);
 
-        setOrders(data.orders);
-        
-    } catch(error) {
+  setOrders(data.orders);
 
-      console.log(error);
+}
+catch(error) {
 
-    }
+  console.log(error);
+
+}
+finally{
+
+  setLoading(false);
+
+}
 
   };
 
@@ -57,12 +64,24 @@ const handleStatusUpdate = async (
 
 };
 
+    if(loading){
+
+  return <h2>Loading Orders...</h2>;
+
+}
+
 
   return (
 
     <div style={{ padding: "20px" }}>
 
-      <h1>Manage Orders</h1>
+      <Link to="/admin/dashboard">
+
+<button>
+Back Dashboard
+</button>
+
+</Link>
 
       <hr />
 
@@ -76,13 +95,16 @@ const handleStatusUpdate = async (
           orders.map((order:any) => (
 
             <div
-              key={order._id}
-              style={{
-                border:"1px solid gray",
-                padding:"10px",
-                marginBottom:"10px"
-              }}
-            >
+key={order._id}
+style={{
+ border:"1px solid #ddd",
+ padding:"20px",
+ marginBottom:"20px",
+ borderRadius:"10px",
+ background:"#fff",
+ boxShadow:"0 3px 10px rgba(0,0,0,0.1)"
+}}
+>
 
               <h3>
             Order ID: {order._id}
@@ -96,19 +118,25 @@ const handleStatusUpdate = async (
                 Email: {order.user?.email || ""}
             </p>
 
-            <p>
-            Status:
-            </p>
+            <strong>
+Status:
+</strong>
 
-            <select
-            value={order.status}
-            onChange={(e) =>
-            handleStatusUpdate(
-            order._id,
-                e.target.value
-            )
-            }
-            >
+
+<select
+style={{
+marginLeft:"10px",
+padding:"8px",
+borderRadius:"5px"
+}}
+value={order.status}
+onChange={(e)=>
+handleStatusUpdate(
+order._id,
+e.target.value
+)
+}
+>
 
             <option value="Pending">
             Pending
@@ -133,11 +161,18 @@ const handleStatusUpdate = async (
             </select>
 
             <p>
-                Total: ₹{order.totalAmount}
+               Total: ₹{order.totalAmount || order.total}
             </p>
 
 
-            <h4>Products</h4>
+            <h4
+style={{
+borderBottom:"1px solid #ddd",
+paddingBottom:"5px"
+}}
+>
+Products
+</h4>
 
             {
             order.items.map((item:any) => (
@@ -145,8 +180,15 @@ const handleStatusUpdate = async (
             <div key={item._id}>
 
             <p>
-                Product: {item.product?.name || "Product removed"}
-            </p>
+    Product:
+    {
+      item.product
+      ?
+      item.product.name
+      :
+      "Deleted Product"
+    }
+</p>
 
             <p>
                 Quantity: {item.quantity}

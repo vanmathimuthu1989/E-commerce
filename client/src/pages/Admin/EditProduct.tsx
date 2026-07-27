@@ -12,6 +12,10 @@ function EditProduct() {
   const [price, setPrice] = useState("");
   const [stock, setStock] = useState("");
 
+  const [description, setDescription] = useState("");
+const [category, setCategory] = useState("");
+const [image, setImage] = useState<File | null>(null);
+
 
   useEffect(() => {
 
@@ -22,7 +26,9 @@ function EditProduct() {
       const data = await getProductById(id!);
 
       setName(data.name);
+      setDescription(data.description);
       setPrice(data.price);
+      setCategory(data.category);
       setStock(data.stock);
 
     } catch(error) {
@@ -42,21 +48,39 @@ const handleUpdate = async () => {
 
   try {
 
-    await updateProduct(id!, {
-      name,
-      price,
-      stock
-    });
+    const formData = new FormData();
+
+    formData.append("name", name);
+    formData.append("description", description);
+    formData.append("price", price);
+    formData.append("category", category);
+    formData.append("stock", stock);
+
+
+    if(image){
+      formData.append("image", image);
+    }
+
+
+    await updateProduct(
+      id!,
+      formData
+    );
+
 
     alert("Product updated successfully");
 
     navigate("/admin/products");
 
-  } catch(error) {
+
+  } catch(error:any) {
 
     console.log(error);
 
-    alert("Update failed");
+    alert(
+      error.response?.data?.message ||
+      "Update failed"
+    );
 
   }
 
@@ -79,6 +103,14 @@ const handleUpdate = async () => {
 
       <br /><br />
 
+        <textarea   
+        placeholder="Description"
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+      />        
+
+        <br /><br />
+
 
       <input
         type="number"
@@ -89,6 +121,15 @@ const handleUpdate = async () => {
 
       <br /><br />
 
+      <input
+        type="text"
+        placeholder="Category"
+        value={category}
+        onChange={(e) => setCategory(e.target.value)}
+      />    
+
+        <br /><br />
+
 
       <input
         type="number"
@@ -98,6 +139,17 @@ const handleUpdate = async () => {
       />
 
       <br /><br />
+
+      <input
+        type="file"
+        onChange={(e)=>
+        setImage(
+        e.target.files ? e.target.files[0] : null
+        )
+        }
+        />
+
+        <br/><br/>
 
 
       <button onClick={handleUpdate}>

@@ -16,6 +16,8 @@ import AdminProducts from "./pages/Admin/AdminProducts";
 import AddProduct from "./pages/Admin/AddProduct"; 
 import EditProduct from "./pages/Admin/EditProduct";   
 import AdminOrders from "./pages/Admin/AdminOrders";
+import AdminRoute from "./routes/AdminRoute";
+import AdminUsers from "./pages/Admin/AdminUsers";
 
 function App() {
   return (
@@ -32,11 +34,12 @@ function App() {
           <Route path="/products/:id" element={<ProductDetails />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/order-success" element={<OrderSuccess />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/dashboard" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
           <Route path="/admin/products" element={<AdminProducts />} />
           <Route path="/admin/add-product" element={<AddProduct />} />
           <Route path="/admin/edit-product/:id" element={<EditProduct />} />
           <Route path="/admin/orders" element={<AdminOrders />} />  
+          <Route path="/admin/users" element={<AdminRoute><AdminUsers /></AdminRoute>} />
         </Routes>
       </Layout>
     </BrowserRouter>

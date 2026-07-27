@@ -62,21 +62,106 @@ function ProductDetails() {
 
 
   return (
-    <div>
 
-      <h1>{product.name}</h1>
+<div
+style={{
+  maxWidth:"900px",
+  margin:"auto",
+  padding:"30px"
+}}
+>
 
-      <p>{product.description}</p>
+<div
+style={{
+ display:"flex",
+ gap:"40px",
+ alignItems:"center",
+ border:"1px solid #ddd",
+ borderRadius:"15px",
+ padding:"30px",
+ boxShadow:"0 5px 15px rgba(0,0,0,0.1)"
+}}
+>
 
-      <h2>Price: ₹{product.price}</h2>
+
+<div>
+
+<img
+src={`http://localhost:5000/uploads/${product.image}`}
+alt={product.name}
+style={{
+ width:"350px",
+ height:"350px",
+ objectFit:"cover",
+ borderRadius:"12px"
+}}
+/>
+
+</div>
 
 
-      <button onClick={handleAddToCart}>
-        Add to Cart
-      </button>
 
-    </div>
-  );
+<div>
+
+<h1>
+{product.name}
+</h1>
+
+
+<p
+style={{
+fontSize:"18px",
+color:"#555"
+}}
+>
+{product.description}
+</p>
+
+
+<h2
+style={{
+color:"#1976d2"
+}}
+>
+Price: ₹{product.price}
+</h2>
+
+
+<p>
+Category: {product.category}
+</p>
+
+
+<p>
+Stock: {product.stock}
+</p>
+
+
+
+<button
+onClick={handleAddToCart}
+style={{
+padding:"12px 25px",
+background:"#1976d2",
+color:"white",
+border:"none",
+borderRadius:"8px",
+cursor:"pointer",
+fontSize:"16px"
+}}
+>
+Add to Cart 🛒
+</button>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+);
 }
 
 

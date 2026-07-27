@@ -5,28 +5,88 @@ function Navbar() {
     <nav
       style={{
         background: "#222",
-        padding: "15px",
+        padding: "15px 30px",
         display: "flex",
-        gap: "20px",
+        gap: "25px",
+        alignItems: "center",
+        justifyContent: "space-between",
       }}
     >
-      <Link to="/" style={{ color: "white" }}>Home</Link>
 
-      <Link to="/products" style={{ color: "white" }}>
-        Products
-      </Link>
+      <div
+        style={{
+          display: "flex",
+          gap: "25px",
+          alignItems: "center",
+        }}
+      >
 
-      <Link to="/cart" style={{ color: "white" }}>
-        Cart
-      </Link>
+        <Link
+          to="/"
+          style={{
+            color: "white",
+            textDecoration: "none",
+            fontWeight: "bold",
+            fontSize: "18px"
+          }}
+        >
+          SmartShop
+        </Link>
 
-      <Link to="/orders" style={{ color: "white" }}>
-        My Orders
-      </Link>
 
-      <Link to="/login" style={{ color: "white" }}>
-        Login
-      </Link>
+        <Link
+          to="/products"
+          style={{
+            color: "white",
+            textDecoration: "none"
+          }}
+        >
+          Products
+        </Link>
+
+
+        <Link
+          to="/cart"
+          style={{
+            color: "white",
+            textDecoration: "none"
+          }}
+        >
+          Cart
+        </Link>
+
+
+        <Link
+          to="/orders"
+          style={{
+            color: "white",
+            textDecoration: "none"
+          }}
+        >
+          My Orders
+        </Link>
+
+      </div>
+
+
+      <div>
+
+        <Link
+          to="/login"
+          style={{
+            color:"white",
+            textDecoration:"none",
+            padding:"8px 15px",
+            border:"1px solid white",
+            borderRadius:"5px"
+          }}
+        >
+          Login
+        </Link>
+
+      </div>
+
+
     </nav>
   );
 }

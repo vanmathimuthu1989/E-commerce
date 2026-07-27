@@ -31,15 +31,17 @@ export const addProduct = async (
 
 export const updateProduct = async (
   id: string,
-  productData: any
+  data: FormData
 ) => {
 
   const response = await api.put(
     `/products/${id}`,
-    productData,
+    data,
     {
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("token")}`
+        Authorization:
+          `Bearer ${localStorage.getItem("token")}`,
+        "Content-Type": "multipart/form-data"
       }
     }
   );
@@ -62,3 +64,4 @@ export const deleteProduct = async (id: string) => {
   return response.data;
 
 };
+

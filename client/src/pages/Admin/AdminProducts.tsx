@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
 import { getProducts, deleteProduct } from "../../services/productService";
 import { Link } from "react-router-dom";
@@ -5,6 +6,19 @@ import { Link } from "react-router-dom";
 function AdminProducts() {
 
   const [products, setProducts] = useState<any[]>([]);
+  const thStyle: CSSProperties = {
+  border: "1px solid #ddd",
+  padding: "12px",
+  background: "#f2f2f2",
+  textAlign: "center"
+};
+
+
+const tdStyle: CSSProperties = {
+  border: "1px solid #ddd",
+  padding: "12px",
+  textAlign: "center"
+};
 
   useEffect(() => {
 
@@ -34,7 +48,9 @@ function AdminProducts() {
     "Are you sure you want to delete this product?"
   );
 
+
   if (!confirmDelete) return;
+
 
   try {
 
@@ -42,17 +58,22 @@ function AdminProducts() {
 
     alert("Product deleted successfully");
 
-    setProducts(
-      products.filter(
+
+    setProducts((prevProducts) =>
+      prevProducts.filter(
         (product) => product._id !== id
       )
     );
 
-  } catch(error) {
+
+  } catch (error:any) {
 
     console.log(error);
 
-    alert("Delete failed");
+    alert(
+      error.response?.data?.message || 
+      "Delete failed"
+    );
 
   }
 
@@ -70,36 +91,109 @@ function AdminProducts() {
 <hr />
 
       <hr />
+      
 
-      {products.map((product: any) => (
+      <table
+style={{
+  width:"100%",
+  borderCollapse:"collapse",
+  marginTop:"20px"
+}}
+>
 
-        <div
-          key={product._id}
-          style={{
-            border: "1px solid gray",
-            padding: "10px",
-            marginBottom: "10px"
-          }}
-        >
+<thead>
 
-          <h3>{product.name}</h3>
+<tr>
 
-          <p>Price: ₹{product.price}</p>
+<th style={thStyle}>Image</th>
+<th style={thStyle}>Name</th>
+<th style={thStyle}>Price</th>
+<th style={thStyle}>Category</th>
+<th style={thStyle}>Actions</th>
 
-          <Link to={`/admin/edit-product/${product._id}`}>
-            <button>Edit</button>
-          </Link>
+</tr>
 
-          <button
-            style={{ marginLeft: "10px" }}
-            onClick={() => handleDelete(product._id)}
-          >
-            Delete
-          </button>
+</thead>
 
-        </div>
 
-      ))}
+<tbody>
+
+{
+products.map((product:any)=>(
+
+<tr key={product._id}>
+
+
+<td style={tdStyle}>
+
+<img
+src={`http://localhost:5000/uploads/${product.image}`}
+alt={product.name}
+width="80"
+height="80"
+style={{
+objectFit:"cover",
+borderRadius:"8px"
+}}
+/>
+
+</td>
+
+
+<td style={tdStyle}>
+{product.name}
+</td>
+
+
+<td style={tdStyle}>
+₹{product.price}
+</td>
+
+
+<td style={tdStyle}>
+{product.category}
+</td>
+
+
+<td style={tdStyle}>
+
+
+<Link
+to={`/admin/edit-product/${product._id}`}
+>
+
+<button>
+Edit
+</button>
+
+</Link>
+
+
+<button
+style={{
+marginLeft:"10px",
+background:"red",
+color:"white"
+}}
+onClick={()=>handleDelete(product._id)}
+>
+Delete
+</button>
+
+
+</td>
+
+
+</tr>
+
+
+))
+}
+
+</tbody>
+
+
+</table>
 
     </div>
 

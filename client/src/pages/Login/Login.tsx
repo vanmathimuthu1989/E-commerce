@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
 import { useState } from "react";
 import { loginUser } from "../../services/authService";
 import { useNavigate } from "react-router-dom";
+
 
 function Login() {
 
@@ -35,27 +37,79 @@ function Login() {
 
     alert("Login Successful");
 
-    // Redirect to Home Page
-    navigate("/");
+
+if(response.user.role === "admin") {
+
+  navigate("/admin/dashboard");
+
+}
+else {
+
+  navigate("/");
+
+}
 
   } catch (error: any) {
     alert(error.response?.data?.message || "Login Failed");
   }
 };
 
+const inputStyle: CSSProperties = {
+  width: "100%",
+  padding: "12px",
+  marginBottom: "15px",
+  borderRadius: "8px",
+  border: "1px solid #ccc",
+  boxSizing: "border-box",
+  fontSize: "15px"
+};
+
+
+const buttonStyle: CSSProperties = {
+  width: "100%",
+  padding: "12px",
+  background: "#1976d2",
+  color: "white",
+  border: "none",
+  borderRadius: "8px",
+  cursor: "pointer",
+  fontSize: "16px"
+};
+
+
 return (
+  <div
+    style={{
+      minHeight: "80vh",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      background: "#f5f5f5",
+    }}
+  >
+
     <div
       style={{
-        maxWidth: "400px",
-        margin: "40px auto",
-        padding: "20px",
-        background: "#fff",
-        borderRadius: "8px",
+        width: "400px",
+        padding: "30px",
+        background: "white",
+        borderRadius: "15px",
+        boxShadow: "0 5px 15px rgba(0,0,0,0.15)",
       }}
     >
-      <h2 style={{ textAlign: "center" }}>Login</h2>
+
+      <h2
+        style={{
+          textAlign: "center",
+          marginBottom: "25px"
+        }}
+      >
+        Login 🔐
+      </h2>
+
 
       <form onSubmit={handleSubmit}>
+
 
         <input
           type="email"
@@ -66,6 +120,7 @@ return (
           style={inputStyle}
         />
 
+
         <input
           type="password"
           name="password"
@@ -75,6 +130,7 @@ return (
           style={inputStyle}
         />
 
+
         <button
           type="submit"
           style={buttonStyle}
@@ -82,24 +138,16 @@ return (
           Login
         </button>
 
+
       </form>
+
+
     </div>
-  );
+
+
+  </div>
+);
 }
 
-const inputStyle = {
-  width: "100%",
-  padding: "10px",
-  margin: "10px 0",
-};
-
-const buttonStyle = {
-  width: "100%",
-  padding: "10px",
-  background: "#28a745",
-  color: "white",
-  border: "none",
-  cursor: "pointer",
-};
 
 export default Login;

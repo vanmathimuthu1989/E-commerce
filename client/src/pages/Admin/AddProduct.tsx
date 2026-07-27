@@ -16,6 +16,13 @@ function AddProduct() {
 ) => {
 
   e.preventDefault();
+  if(!name || !price || !category || !stock || !image){
+
+  alert("Please fill all fields and select image");
+
+  return;
+
+}
 
   try {
 
@@ -50,75 +57,126 @@ function AddProduct() {
 
   return (
 
-    <div style={{ padding: "20px" }}>
+<div
+style={{
+  padding:"30px",
+  maxWidth:"500px",
+  margin:"auto",
+  background:"#fff",
+  borderRadius:"15px",
+  boxShadow:"0 5px 15px rgba(0,0,0,0.15)"
+}}
+>
 
-      <h1>Add Product</h1>
+<h1 style={{textAlign:"center"}}>
+  Add Product
+</h1>
 
-      <form onSubmit={handleSubmit}>
 
-        <input
-          type="text"
-          placeholder="Product Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+<form onSubmit={handleSubmit}>
 
-        <br /><br />
 
-        <textarea
-          placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
+<input
+style={inputStyle}
+type="text"
+placeholder="Product Name"
+value={name}
+onChange={(e)=>setName(e.target.value)}
+/>
 
-        <br /><br />
 
-        <input
-          type="number"
-          placeholder="Price"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-        />
 
-        <br /><br />
+<textarea
+style={inputStyle}
+placeholder="Description"
+value={description}
+onChange={(e)=>setDescription(e.target.value)}
+/>
 
-        <input
-          type="text"
-          placeholder="Category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        />
 
-        <br /><br />
 
-        <input
-            type="number"
-            placeholder="Stock"
-            value={stock}
-            onChange={(e) => setStock(e.target.value)}
-        />
+<input
+style={inputStyle}
+type="number"
+placeholder="Price"
+value={price}
+onChange={(e)=>setPrice(e.target.value)}
+/>
 
-        <br /><br />
 
-        <input
-          type="file"
-          onChange={(e) =>
-            setImage(e.target.files ? e.target.files[0] : null)
-          }
-        />
 
-        <br /><br />
+<input
+style={inputStyle}
+type="text"
+placeholder="Category"
+value={category}
+onChange={(e)=>setCategory(e.target.value)}
+/>
 
-        <button type="submit">
-          Add Product
-        </button>
 
-      </form>
 
-    </div>
+<input
+style={inputStyle}
+type="number"
+placeholder="Stock"
+value={stock}
+onChange={(e)=>setStock(e.target.value)}
+/>
 
-  );
+
+
+<input
+style={inputStyle}
+type="file"
+onChange={(e)=>
+ setImage(
+   e.target.files ? e.target.files[0] : null
+ )
+}
+/>
+
+
+
+<button
+style={buttonStyle}
+type="submit"
+>
+Add Product
+</button>
+
+
+</form>
+
+
+</div>
+
+);
 
 }
+
+const inputStyle = {
+
+width:"100%",
+padding:"12px",
+marginBottom:"15px",
+border:"1px solid #ccc",
+borderRadius:"8px",
+boxSizing:"border-box" as const
+
+};
+
+
+const buttonStyle = {
+
+width:"100%",
+padding:"12px",
+background:"#1976d2",
+color:"white",
+border:"none",
+borderRadius:"8px",
+cursor:"pointer",
+fontSize:"16px"
+
+};
 
 export default AddProduct;

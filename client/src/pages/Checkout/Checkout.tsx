@@ -62,50 +62,112 @@ function Checkout() {
 
   return (
 
-    <div>
+<div
+style={{
+  maxWidth:"800px",
+  margin:"auto",
+  padding:"30px"
+}}
+>
 
-      <h1>Checkout</h1>
-
-
-      <h2>Order Summary</h2>
-
-
-      {
-        cart.cart.items.map((item:any) => (
-
-          <div key={item._id}>
-
-            <p>
-              {item.product.name}
-            </p>
-
-            <p>
-              Quantity: {item.quantity}
-            </p>
-
-            <p>
-              Price: ₹{item.product.price}
-            </p>
-
-          </div>
-
-        ))
-      }
+<h1>
+  Checkout 💳
+</h1>
 
 
-      <h2>
-        Total: ₹{cart.total}
-      </h2>
+<div
+style={{
+ border:"1px solid #ddd",
+ borderRadius:"12px",
+ padding:"20px",
+ boxShadow:"0 3px 10px rgba(0,0,0,0.1)"
+}}
+>
+
+<h2>
+ Order Summary
+</h2>
 
 
-      <button onClick={handlePlaceOrder}>
-        Place Order
-      </button>
+{
+cart.cart.items.map((item:any)=>(
+
+<div
+key={item._id}
+style={{
+ display:"flex",
+ justifyContent:"space-between",
+ borderBottom:"1px solid #eee",
+ padding:"15px 0"
+}}
+>
 
 
-    </div>
+<div>
 
-  );
+<h3>
+{item.product.name}
+</h3>
+
+
+<p>
+Quantity: {item.quantity}
+</p>
+
+
+</div>
+
+
+<div>
+
+<p>
+₹{item.product.price}
+</p>
+
+</div>
+
+
+</div>
+
+
+))
+}
+
+
+
+<h2
+style={{
+textAlign:"right",
+marginTop:"25px"
+}}
+>
+Total: ₹{cart.total}
+</h2>
+
+
+<button
+onClick={handlePlaceOrder}
+style={{
+width:"100%",
+padding:"15px",
+background:"#1976d2",
+color:"white",
+border:"none",
+borderRadius:"8px",
+fontSize:"18px",
+cursor:"pointer"
+}}
+>
+Place Order
+</button>
+
+
+</div>
+
+
+</div>
+
+);
 
 }
 

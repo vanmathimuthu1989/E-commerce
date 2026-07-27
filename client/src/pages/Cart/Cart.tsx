@@ -83,104 +83,180 @@ const handleQuantityChange = async (
 
   
 
-  return (
+ return (
 
-  <div style={{ padding: "20px" }}>
+<div
+  style={{
+    padding:"30px",
+    maxWidth:"900px",
+    margin:"auto"
+  }}
+>
 
-    <h1>My Cart</h1>
-
-
-    {cart.cart.items.map((item:any) => (
-
-      <div
-        key={item._id}
-        style={{
-          display: "flex",
-          gap: "20px",
-          border: "1px solid #ddd",
-          padding: "15px",
-          marginBottom: "15px",
-          borderRadius: "10px"
-        }}
-      >
-
-        <img
-          src={`http://localhost:5000/uploads/${item.product.image}`}
-          alt={item.product.name}
-          width="120"
-          height="120"
-        />
+<h1>
+  My Cart 🛒
+</h1>
 
 
-        <div>
+{cart.cart.items.length === 0 ? (
 
-          <h3>
-            {item.product.name}
-          </h3>
+  <h2>
+    Your cart is empty
+  </h2>
 
+) : (
 
-          <p>
-            Price: ₹{item.product.price}
-          </p>
+cart.cart.items.map((item:any)=>(
 
-
-          <div>
-
-  <button
-    onClick={() =>
-      handleQuantityChange(
-        item.product._id,
-        item.quantity - 1
-      )
-    }
-    disabled={item.quantity <= 1}
-  >
-    -
-  </button>
-
-
-  <span style={{ margin: "0 15px" }}>
-    {item.quantity}
-  </span>
+<div
+key={item._id}
+style={{
+ display:"flex",
+ gap:"25px",
+ alignItems:"center",
+ border:"1px solid #ddd",
+ padding:"20px",
+ marginBottom:"20px",
+ borderRadius:"12px",
+ background:"#fff",
+ boxShadow:"0 3px 8px rgba(0,0,0,0.1)"
+}}
+>
 
 
-  <button
-    onClick={() =>
-      handleQuantityChange(
-        item.product._id,
-        item.quantity + 1
-      )
-    }
-  >
-    +
-  </button>
+<img
+src={`http://localhost:5000/uploads/${item.product.image}`}
+alt={item.product.name}
+style={{
+ width:"150px",
+ height:"150px",
+ objectFit:"cover",
+ borderRadius:"10px"
+}}
+/>
+
+
+<div>
+
+<h2>
+{item.product.name}
+</h2>
+
+
+<p>
+Price:
+<b> ₹{item.product.price}</b>
+</p>
+
+
+<div
+style={{
+display:"flex",
+alignItems:"center",
+gap:"15px"
+}}
+>
+
+
+<button
+onClick={() =>
+handleQuantityChange(
+item.product._id,
+item.quantity - 1
+)
+}
+disabled={item.quantity <= 1}
+>
+-
+</button>
+
+
+<span>
+Quantity: {item.quantity}
+</span>
+
+
+<button
+onClick={() =>
+handleQuantityChange(
+item.product._id,
+item.quantity + 1
+)
+}
+>
++
+</button>
+
 
 </div>
 
 
-          <button onClick={() => handleRemove(item.product._id)}>
-            Remove
-          </button>
+<button
+onClick={() =>
+handleRemove(item.product._id)
+}
+style={{
+marginTop:"15px",
+background:"red",
+color:"white",
+border:"none",
+padding:"8px 15px",
+borderRadius:"5px",
+cursor:"pointer"
+}}
+>
+Remove
+</button>
 
 
-        </div>
+</div>
 
 
-      </div>
-
-    ))}
+</div>
 
 
-    <h2>
-      Total: ₹{cart.total}
-    </h2>
+))
 
-    <Link to="/checkout">
-  <button>Checkout</button>
+)}
+
+
+
+<div
+style={{
+marginTop:"30px",
+padding:"20px",
+borderTop:"2px solid #ddd"
+}}
+>
+
+<h2>
+Total: ₹{cart.total}
+</h2>
+
+
+<Link to="/checkout">
+
+<button
+style={{
+background:"#1976d2",
+color:"white",
+padding:"12px 25px",
+border:"none",
+borderRadius:"6px",
+cursor:"pointer",
+fontSize:"16px"
+}}
+>
+Proceed to Checkout
+</button>
+
 </Link>
 
 
-  </div>
+</div>
+
+
+</div>
 
 );
 
