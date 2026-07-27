@@ -3,6 +3,7 @@ import {
   getAllUsers,
   deleteUser
 } from "../../services/userService";
+import AdminNavbar from "../../components/layout/AdminNavbar";
 
 
 function AdminUsers(){
@@ -96,7 +97,7 @@ style={{
 padding:"20px"
 }}
 >
-
+<AdminNavbar />
 
 <h1>
 Manage Users

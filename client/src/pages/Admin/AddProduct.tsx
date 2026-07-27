@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { addProduct } from "../../services/productService";
+import AdminNavbar from "../../components/layout/AdminNavbar";
 
 function AddProduct() {
     const navigate = useNavigate();
@@ -67,6 +68,7 @@ style={{
   boxShadow:"0 5px 15px rgba(0,0,0,0.15)"
 }}
 >
+  <AdminNavbar />
 
 <h1 style={{textAlign:"center"}}>
   Add Product

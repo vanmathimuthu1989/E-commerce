@@ -1,198 +1,82 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
-
+import AdminNavbar from "../../components/layout/AdminNavbar";
 
 function AdminDashboard() {
-
-  const [stats, setStats] = useState<any>(null);
-
-
-  useEffect(()=>{
-
-  const fetchStats = async()=>{
-
-    try{
-
-      const response = await axios.get(
-        "http://localhost:5000/api/dashboard",
-        {
-          headers:{
-            Authorization:
-            `Bearer ${localStorage.getItem("token")}`
-          }
-        }
-      );
-
-
-      console.log("Dashboard Response:", response.data);
-
-
-      setStats(response.data);
-
-
-    }
-    catch(error:any){
-
-      console.log(
-        "Dashboard Error:",
-        error.response?.data || error.message
-      );
-
-    }
-
-  };
-
-
-  fetchStats();
-
-
-},[]);
-
-
-
-  if(!stats){
-
-    return <h2>Loading Dashboard...</h2>;
-
-  }
-
-
-
   return (
-
-    <div style={{padding:"20px"}}>
-
-
-      <h1>
+    <div
+      style={{
+        padding: "30px",
+        background: "#f5f5f5",
+        minHeight: "100vh",
+      }}
+    >
+      <AdminNavbar />
+      <h1
+        style={{
+          textAlign: "center",
+          marginBottom: "30px",
+        }}
+      >
         Admin Dashboard
       </h1>
 
+      <div>
+        <Link
+          to="/admin/products"
+          style={{ textDecoration: "none" }}
+        >
+          <div style={cardStyle}>
+            <h2>📦 Products</h2>
+            <p>Manage Products</p>
+          </div>
+        </Link>
 
-      <hr />
+        <Link
+          to="/admin/orders"
+          style={{ textDecoration: "none" }}
+        >
+          <div style={cardStyle}>
+            <h2>🛒 Orders</h2>
+            <p>Manage Orders</p>
+          </div>
+        </Link>
 
+        <Link
+          to="/admin/users"
+          style={{ textDecoration: "none" }}
+        >
+          <div style={cardStyle}>
+            <h2>👥 Users</h2>
+            <p>Manage Users</p>
+          </div>
+        </Link>
 
+        <Link
+          to="/admin/analytics"
+          style={{ textDecoration: "none" }}      
+    >
+          <div style={cardStyle}>
+            <h2>📊 Analytics</h2 >
+            <p>Sales Reports</p>
+          </div>
+        </Link>
 
-      <div
-      style={{
-        display:"grid",
-        gridTemplateColumns:
-        "repeat(4,1fr)",
-        gap:"20px",
-        marginTop:"30px"
-      }}
-      >
-
-
-        <div style={cardStyle}>
-          <h3>
-            Users
-          </h3>
-
-          <h2>
-            {stats.users}
-          </h2>
-
-        </div>
-
-
-
-        <div style={cardStyle}>
-          <h3>
-            Products
-          </h3>
-
-          <h2>
-            {stats.products}
-          </h2>
-
-        </div>
-
-
-
-        <div style={cardStyle}>
-          <h3>
-            Orders
-          </h3>
-
-          <h2>
-            {stats.orders}
-          </h2>
-
-        </div>
-
-
-
-        <div style={cardStyle}>
-          <h3>
-            Revenue
-          </h3>
-
-          <h2>
-            ₹{stats.revenue}
-          </h2>
-
-        </div>
-
-
+        
       </div>
-
-
-
-
-      <hr />
-
-
-
-      <Link to="/admin/products">
-
-        <button>
-          Manage Products
-        </button>
-
-      </Link>
-
-
-
-      <br/><br/>
-
-
-
-      <Link to="/admin/orders">
-
-        <button>
-          Manage Orders
-        </button>
-
-      </Link>
-
-
-
+      
     </div>
-
+    
   );
-
 }
 
-
-
 const cardStyle = {
-
-  padding:"20px",
-
-  border:"1px solid #ddd",
-
-  borderRadius:"10px",
-
-  textAlign:"center" as const,
-
-  background:"#fff",
-
-  boxShadow:
-  "0 4px 10px rgba(0,0,0,0.1)"
-
+  background: "#ffffff",
+  padding: "25px",
+  borderRadius: "10px",
+  textAlign: "center" as const,
+  boxShadow: "0 3px 10px rgba(0,0,0,0.1)",
+  cursor: "pointer",
+  transition: "0.3s",
 };
-
-
 
 export default AdminDashboard;

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getProductById,updateProduct } from "../../services/productService";
 import { useNavigate } from "react-router-dom";
+import AdminNavbar from "../../components/layout/AdminNavbar";
 
 function EditProduct() {
 
@@ -90,6 +91,8 @@ const handleUpdate = async () => {
   return (
 
     <div style={{ padding: "20px" }}>
+
+      <AdminNavbar />
 
       <h1>Edit Product</h1>
 

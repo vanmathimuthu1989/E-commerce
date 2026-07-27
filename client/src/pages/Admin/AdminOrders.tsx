@@ -1,11 +1,37 @@
 import { useEffect, useState } from "react";
 import { getAllOrders,updateOrderStatus } from "../../services/orderService";
 import { Link } from "react-router-dom";
+import AdminNavbar from "../../components/layout/AdminNavbar";
 
 function AdminOrders() {
 
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const getStatusColor = (status: string) => {
+
+  switch (status) {
+
+    case "Pending":
+      return "#ff9800";
+
+    case "Processing":
+      return "#2196f3";
+
+    case "Shipped":
+      return "#9c27b0";
+
+    case "Delivered":
+      return "#4caf50";
+
+    case "Cancelled":
+      return "#f44336";
+
+    default:
+      return "#777";
+
+  }
+
+};
 
   useEffect(() => {
 
@@ -73,17 +99,37 @@ const handleStatusUpdate = async (
 
   return (
 
-    <div style={{ padding: "20px" }}>
+<div style={{ padding: "20px" }}>
 
-      <Link to="/admin/dashboard">
+  <AdminNavbar />
 
-<button>
-Back Dashboard
-</button>
+  <div
+    style={{
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: "20px",
+    }}
+  >
+    <h1>Manage Orders</h1>
 
-</Link>
+    <Link to="/admin/dashboard">
+      <button
+        style={{
+          background: "#1976d2",
+          color: "white",
+          border: "none",
+          padding: "10px 20px",
+          borderRadius: "6px",
+          cursor: "pointer",
+        }}
+      >
+        Dashboard
+      </button>
+    </Link>
+  </div>
 
-      <hr />
+  <hr />
 
       {
         orders.length === 0 ? (
@@ -118,17 +164,28 @@ style={{
                 Email: {order.user?.email || ""}
             </p>
 
-            <strong>
-Status:
-</strong>
+            <div
+style={{
+display:"flex",
+justifyContent:"space-between",
+alignItems:"center",
+marginBottom:"15px"
+}}
+>
 
+<span
+style={{
+background:getStatusColor(order.status),
+color:"white",
+padding:"6px 12px",
+borderRadius:"20px",
+fontWeight:"bold"
+}}
+>
+{order.status}
+</span>
 
 <select
-style={{
-marginLeft:"10px",
-padding:"8px",
-borderRadius:"5px"
-}}
 value={order.status}
 onChange={(e)=>
 handleStatusUpdate(
@@ -136,29 +193,21 @@ order._id,
 e.target.value
 )
 }
+style={{
+padding:"8px",
+borderRadius:"6px"
+}}
 >
 
-            <option value="Pending">
-            Pending
-            </option>
+<option value="Pending">Pending</option>
+<option value="Processing">Processing</option>
+<option value="Shipped">Shipped</option>
+<option value="Delivered">Delivered</option>
+<option value="Cancelled">Cancelled</option>
 
-            <option value="Processing">
-            Processing
-            </option>
+</select>
 
-            <option value="Shipped">
-            Shipped
-            </option>
-
-            <option value="Delivered">
-            Delivered
-            </option>
-
-            <option value="Cancelled">
-            Cancelled
-            </option>
-
-            </select>
+</div>
 
             <p>
                Total: ₹{order.totalAmount || order.total}
@@ -167,8 +216,9 @@ e.target.value
 
             <h4
 style={{
+marginTop:"20px",
 borderBottom:"1px solid #ddd",
-paddingBottom:"5px"
+paddingBottom:"8px"
 }}
 >
 Products
