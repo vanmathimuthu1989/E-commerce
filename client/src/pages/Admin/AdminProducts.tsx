@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { getProducts, deleteProduct } from "../../services/productService";
 import { Link } from "react-router-dom";
 import AdminNavbar from "../../components/layout/AdminNavbar";
+import * as XLSX from "xlsx";
+import { saveAs } from "file-saver";
 
 function AdminProducts() {
 
@@ -124,9 +126,47 @@ const categories = [
   "All",
   ...new Set(products.map((product: any) => product.category)),
 ];
+
+const exportToExcel = () => {
+
+  const excelData = filteredProducts.map((product: any) => ({
+    Name: product.name,
+    Description: product.description,
+    Price: product.price,
+    Category: product.category,
+    Stock: product.stock,
+  }));
+
+  const worksheet = XLSX.utils.json_to_sheet(excelData);
+
+  const workbook = XLSX.utils.book_new();
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    worksheet,
+    "Products"
+  );
+
+  const excelBuffer = XLSX.write(workbook, {
+    bookType: "xlsx",
+    type: "array",
+  });
+
+  const data = new Blob(
+    [excelBuffer],
+    {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    }
+  );
+
+  saveAs(data, "Products.xlsx");
+
+};
   return (
 
-    <div style={{ padding: "20px" }}>
+    <div 
+    className="theme-page"
+    style={{ padding: "20px" }}>
       <AdminNavbar />
 
       <div
@@ -135,18 +175,27 @@ const categories = [
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: "20px",
+    flexWrap: "wrap",
+    gap: "10px",
   }}
 >
-  <h1>Manage Products</h1>
+  <h1
+    style={{
+      margin: 0,
+    }}
+  >
+    Manage Products
+  </h1>
 
   <Link to="/admin/add-product">
     <button
+      className="theme-card"
       style={{
+        padding: "20px",
         background: "#1976d2",
         color: "white",
         border: "none",
-        padding: "10px 20px",
-        borderRadius: "6px",
+        borderRadius: "8px",
         cursor: "pointer",
       }}
     >
@@ -158,8 +207,8 @@ const categories = [
 <hr />
 
       <hr />
-      
-<div
+
+   <div
   style={{
     display: "flex",
     justifyContent: "space-between",
@@ -169,41 +218,63 @@ const categories = [
     gap: "10px",
   }}
 >
+  <button
+    onClick={exportToExcel}
+    style={{
+      padding: "10px 20px",
+      background: "#28a745",
+      color: "white",
+      border: "none",
+      borderRadius: "8px",
+      cursor: "pointer",
+    }}
+  >
+    📄 Export Excel
+  </button>
 
+  <div />
+</div>
+      
+<div
+  style={{
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: "20px",
+    flexWrap: "wrap",
+    gap: "15px",
+  }}
+>
   <input
     type="text"
     placeholder="🔍 Search Product..."
     value={search}
     onChange={(e) => setSearch(e.target.value)}
     style={{
-      padding: "10px",
-      width: "300px",
+      width: "320px",
       maxWidth: "100%",
+      padding: "10px",
       borderRadius: "8px",
       border: "1px solid #ccc",
     }}
   />
 
   <select
-  value={category}
-  onChange={(e) => setCategory(e.target.value)}
-  style={{
-    padding: "10px",
-    borderRadius: "8px",
-    border: "1px solid #ccc",
-    minWidth: "180px",
-  }}
->
-  {categories.map((cat) => (
-    <option
-      key={cat}
-      value={cat}
-    >
-      {cat}
-    </option>
-  ))}
-</select>
-
+    value={category}
+    onChange={(e) => setCategory(e.target.value)}
+    style={{
+      width: "180px",
+      padding: "10px",
+      borderRadius: "8px",
+      border: "1px solid #ccc",
+    }}
+  >
+    {categories.map((cat) => (
+      <option key={cat} value={cat}>
+        {cat}
+      </option>
+    ))}
+  </select>
 </div>
       <table
 style={{

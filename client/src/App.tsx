@@ -19,6 +19,9 @@ import AdminOrders from "./pages/Admin/AdminOrders";
 import AdminRoute from "./routes/AdminRoute";
 import AdminUsers from "./pages/Admin/AdminUsers";
 import AdminAnalytics from "./pages/Admin/AdminAnalytics";
+import AdminProfile from "./pages/Admin/AdminProfile";
+import AdminSettings from "./pages/Admin/AdminSettings";
+
 
 function App() {
   return (
@@ -42,6 +45,8 @@ function App() {
           <Route path="/admin/orders" element={<AdminOrders />} />  
           <Route path="/admin/users" element={<AdminRoute><AdminUsers /></AdminRoute>} />
           <Route path="/admin/analytics" element={<AdminAnalytics />} />
+          <Route path="/admin/profile" element={<AdminProfile />} />
+          <Route path="/admin/settings" element={<AdminSettings />} />    
         </Routes>
       </Layout>
     </BrowserRouter>

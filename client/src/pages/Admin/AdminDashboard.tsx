@@ -6,7 +6,7 @@ function AdminDashboard() {
     <div
       style={{
         padding: "30px",
-        background: "#f5f5f5",
+        background: "var(--bg-color)",
         minHeight: "100vh",
       }}
     >
@@ -61,6 +61,16 @@ function AdminDashboard() {
           </div>
         </Link>
 
+        <Link
+  to="/admin/settings"
+  style={{ textDecoration: "none" }}
+>
+  <div style={cardStyle}>
+    <h2>⚙️ Settings</h2>
+    <p>Manage Admin Settings</p>
+  </div>
+</Link>
+
         
       </div>
       
@@ -70,7 +80,8 @@ function AdminDashboard() {
 }
 
 const cardStyle = {
-  background: "#ffffff",
+  background: "var(--card-bg)",
+  color: "var(--text-color)",
   padding: "25px",
   borderRadius: "10px",
   textAlign: "center" as const,

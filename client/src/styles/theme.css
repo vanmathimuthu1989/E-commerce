@@ -1,0 +1,195 @@
+/* =========================
+   GLOBAL THEME
+========================= */
+
+body {
+  margin: 0;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+body.light-theme {
+  --bg-color: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-color: #222222;
+  --secondary-text: #666666;
+  --border-color: #dddddd;
+}
+
+
+/* =========================
+   DARK THEME
+========================= */
+
+body.dark-theme {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-color: #ffffff;
+  --secondary-text: #bbbbbb;
+  --border-color: #444444;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body.light-theme,
+body.dark-theme {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+
+/* =========================
+   COMMON ELEMENTS
+========================= */
+
+body.light-theme p,
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme h4,
+body.light-theme h5,
+body.light-theme h6 {
+  color: var(--text-color);
+}
+
+body.dark-theme p,
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme h4,
+body.dark-theme h5,
+body.dark-theme h6 {
+  color: var(--text-color);
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+body.dark-theme input,
+body.dark-theme textarea,
+body.dark-theme select {
+  background-color: #2b2b2b;
+  color: white;
+  border: 1px solid #555;
+}
+
+
+/* =========================
+   HR
+========================= */
+
+body.dark-theme hr {
+  border-color: var(--border-color);
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+body.dark-theme a {
+  color: #90caf9;
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+body.dark-theme table {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+body.dark-theme th,
+body.dark-theme td {
+  border-color: var(--border-color);
+}
+
+
+/* =========================
+   COMMON CARD
+========================= */
+
+.theme-card {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+
+/* =========================
+   ADMIN PAGES
+========================= */
+
+.theme-page {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.theme-card {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.theme-text {
+  color: var(--text-color);
+}
+
+.theme-secondary-text {
+  color: var(--secondary-text);
+}
+
+
+/* Buttons */
+
+body.dark-theme button {
+  background-color: #333;
+  color: white;
+  border-color: #555;
+}
+
+body.dark-theme button:hover {
+  background-color: #444;
+}
+
+
+/* Select */
+
+body.dark-theme select {
+  background-color: #2b2b2b;
+  color: white;
+}
+
+
+/* Tables */
+
+body.dark-theme table {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+body.dark-theme th {
+  background-color: #292929;
+  color: white;
+}
+
+body.dark-theme td {
+  color: white;
+  border-color: #444;
+}

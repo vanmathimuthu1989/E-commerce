@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { addProduct } from "../../services/productService";
 import AdminNavbar from "../../components/layout/AdminNavbar";
+import { toast } from "react-toastify";
 
 function AddProduct() {
     const navigate = useNavigate();
@@ -19,7 +20,7 @@ function AddProduct() {
   e.preventDefault();
   if(!name || !price || !category || !stock || !image){
 
-  alert("Please fill all fields and select image");
+  toast.error ("Please fill all fields and select image");
 
   return;
 
@@ -40,7 +41,7 @@ function AddProduct() {
 
     await addProduct(formData);
 
-    alert("Product added successfully");
+    toast.success("Product added successfully");
 
     navigate("/admin/products");
 
@@ -48,7 +49,7 @@ function AddProduct() {
 
     console.log(error);
 
-    alert(
+    toast.error(
       error.response?.data?.message || "Failed to add product"
     );
 

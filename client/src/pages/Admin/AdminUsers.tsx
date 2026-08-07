@@ -93,9 +93,10 @@ function AdminUsers(){
 return(
 
 <div
-style={{
-padding:"20px"
-}}
+  className="theme-page"
+  style={{
+    padding: "20px",
+  }}
 >
 <AdminNavbar />
 
@@ -118,10 +119,12 @@ No Users Found
 :
 
 <table
-style={{
-width:"100%",
-borderCollapse:"collapse"
-}}
+  style={{
+    width: "100%",
+    borderCollapse: "collapse",
+    background: "var(--card-bg)",
+    color: "var(--text-color)",
+  }}
 >
 
 
@@ -173,13 +176,7 @@ users.map((user:any)=>(
 
 
 <td>
-{
-user.isAdmin
-?
-"Admin"
-:
-"User"
-}
+{user.role === "admin" ? "Admin" : "User"}
 </td>
 
 

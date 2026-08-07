@@ -192,8 +192,66 @@ export const deleteUser = async(req,res)=>{
 };
 
 
+const updateProfile = async (req, res) => {
+
+  try {
+
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+
+      return res.status(404).json({
+        message: "User not found"
+      });
+
+    }
+
+    user.name = req.body.name || user.name;
+
+    user.email = req.body.email || user.email;
+
+    if (req.body.password) {
+
+  const salt = await bcrypt.genSalt(10);
+
+  user.password = await bcrypt.hash(
+    req.body.password,
+    salt
+  );
+
+}
+
+    await user.save();
+
+    res.json({
+
+      message: "Profile updated successfully",
+
+      _id: user._id,
+
+      name: user.name,
+
+      email: user.email,
+
+      role: user.role
+
+    });
+
+  } catch (error) {
+
+    console.log(error);
+
+    res.status(500).json({
+      message: "Server Error"
+    });
+
+  }
+
+};
+
 export{
     registerUser,
     loginUser,
-    getProfile     
+    getProfile,
+    updateProfile
 };

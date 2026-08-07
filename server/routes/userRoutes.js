@@ -3,7 +3,7 @@ import express from "express";
 import {
     registerUser,
     loginUser,
-    getProfile,getUsers,deleteUser
+    getProfile,getUsers,deleteUser,updateProfile
 } from "../controllers/userController.js";
 
 import { protect} from "../middleware/authMiddleware.js";
@@ -42,6 +42,13 @@ router.delete(
 "/:id",
 protect,
 deleteUser
+);
+
+
+router.put(
+    "/profile",
+    protect,
+    updateProfile
 );
 
 export default router;

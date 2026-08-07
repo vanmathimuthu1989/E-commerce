@@ -43,8 +43,17 @@ function AdminNavbar() {
         <Link to="/admin/analytics" style={linkStyle("/admin/analytics")}>  
         Analytics   
     </Link>
+
+      <Link to="/admin/profile" style={linkStyle("/admin/profile")}>
+        Profile
+      </Link>
+
+      <Link to="/admin/settings">Settings</Link>
+
+      
     </nav>
   );
 }
+    
 
 export default AdminNavbar;

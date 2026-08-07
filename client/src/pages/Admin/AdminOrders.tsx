@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { getAllOrders,updateOrderStatus } from "../../services/orderService";
 import { Link } from "react-router-dom";
 import AdminNavbar from "../../components/layout/AdminNavbar";
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 
 function AdminOrders() {
 
@@ -96,12 +98,97 @@ const handleStatusUpdate = async (
 
 }
 
+const exportOrdersPDF = () => {
+
+  const doc = new jsPDF();
+
+  doc.setFontSize(18);
+
+  doc.text("SmartShop - Orders Report", 14, 20);
+
+  const tableData = orders.map((order: any) => [
+
+    order._id,
+
+    order.user?.name || "User",
+
+    order.user?.email || "",
+
+    order.status,
+
+    `₹${order.totalAmount || order.total}`
+
+  ]);
+
+ autoTable(doc, {
+  head: [["Order ID", "Customer", "Email", "Status", "Total"]],
+  body: tableData,
+
+  startY: 30,
+
+  tableWidth: "auto",
+
+  styles: {
+    overflow: "linebreak",
+    cellPadding: 3,
+    fontSize: 10,
+  },
+
+  columnStyles: {
+    0: { cellWidth: 40 },
+    1: { cellWidth: 30 },
+    2: { cellWidth: 55 },
+    3: { cellWidth: 28 },
+    4: {
+      cellWidth: 30,
+      halign: "right",
+    },
+  },
+});
+
+  doc.save("OrdersReport.pdf");
+
+};
+
 
   return (
 
-<div style={{ padding: "20px" }}>
+<div
+  className="theme-page"
+  style={{
+    padding: "20px",
+  }}
+>
 
   <AdminNavbar />
+
+  <div
+  style={{
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: "20px",
+    flexWrap: "wrap",
+  }}
+>
+
+  <h1>Manage Orders</h1>
+
+  <button
+    onClick={exportOrdersPDF}
+    style={{
+      padding: "10px 20px",
+      background: "#d32f2f",
+      color: "white",
+      border: "none",
+      borderRadius: "8px",
+      cursor: "pointer",
+    }}
+  >
+    📄 Export PDF
+  </button>
+
+</div>
 
   <div
     style={{
@@ -111,7 +198,7 @@ const handleStatusUpdate = async (
       marginBottom: "20px",
     }}
   >
-    <h1>Manage Orders</h1>
+    
 
     <Link to="/admin/dashboard">
       <button
@@ -142,6 +229,7 @@ const handleStatusUpdate = async (
 
             <div
 key={order._id}
+className="theme-card"
 style={{
  border:"1px solid #ddd",
  padding:"20px",
@@ -210,7 +298,7 @@ borderRadius:"6px"
 </div>
 
             <p>
-               Total: ₹{order.totalAmount || order.total}
+               Rs.{order.totalAmount || order.total}
             </p>
 
 

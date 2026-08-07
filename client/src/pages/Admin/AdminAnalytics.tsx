@@ -33,6 +33,12 @@ function AdminAnalytics() {
   const [totalUsers, setTotalUsers] = useState(0);
   const [totalOrders, setTotalOrders] = useState(0);
   const [totalRevenue, setTotalRevenue] = useState(0);
+  const [pendingOrders, setPendingOrders] = useState(0);
+  const [deliveredOrders, setDeliveredOrders] = useState(0);
+  const [cancelledOrders, setCancelledOrders] = useState(0);
+  const [averageOrderValue, setAverageOrderValue] = useState(0);
+  const [lowStockProducts, setLowStockProducts] = useState<any[]>([]);
+  const [recentOrders, setRecentOrders] = useState<any[]>([]);
 
   useEffect(() => {
 
@@ -43,11 +49,27 @@ function AdminAnalytics() {
         const products = await getProducts();
         setTotalProducts(products.length);
 
+        const lowStock = products.filter(
+        (product: any) => product.stock <= 5
+        );
+
+        setLowStockProducts(lowStock);
+
         const users = await getAllUsers();
         setTotalUsers(users.users.length);
 
         const orders = await getAllOrders();
         setTotalOrders(orders.orders.length);
+
+        const latestOrders = [...orders.orders]
+        .sort(
+        (a: any, b: any) =>
+        new Date(b.createdAt).getTime() -
+        new Date(a.createdAt).getTime()
+        )
+        .slice(0, 5);
+
+        setRecentOrders(latestOrders);
 
         const revenue = orders.orders.reduce(
           (sum: number, order: any) =>
@@ -56,6 +78,31 @@ function AdminAnalytics() {
         );
 
         setTotalRevenue(revenue);
+
+        const pending = orders.orders.filter(
+  (order: any) => order.status === "Pending"
+).length;
+
+const delivered = orders.orders.filter(
+  (order: any) => order.status === "Delivered"
+).length;
+
+const cancelled = orders.orders.filter(
+  (order: any) => order.status === "Cancelled"
+).length;
+
+setPendingOrders(pending);
+
+setDeliveredOrders(delivered);
+
+setCancelledOrders(cancelled);
+
+const average =
+  orders.orders.length > 0
+    ? revenue / orders.orders.length
+    : 0;
+
+setAverageOrderValue(Math.round(average));
 
       } catch (error) {
 
@@ -99,7 +146,7 @@ const revenueData = {
   <div
     style={{
       padding: "30px",
-      background: "#f5f5f5",
+      background: "var(--bg-color)",
       minHeight: "100vh",
       width: "100%",
       boxSizing: "border-box",
@@ -133,6 +180,169 @@ const revenueData = {
         <p>Products available in store</p>
       </div>
 
+      <div
+  style={{
+    marginTop: "40px",
+    background: "#fff",
+    padding: "20px",
+    borderRadius: "12px",
+    boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
+  }}
+>
+
+  <h2 style={{ color: "#f44336" }}>
+    ⚠ Low Stock Products
+  </h2>
+
+  <hr />
+
+  {
+    lowStockProducts.length === 0 ? (
+
+      <p
+        style={{
+          color: "green",
+          fontWeight: "bold",
+        }}
+      >
+        ✅ All products have sufficient stock.
+      </p>
+
+    ) : (
+
+      lowStockProducts.map((product: any) => (
+
+        <div
+          key={product._id}
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: "12px 0",
+            borderBottom: "1px solid #eee",
+          }}
+        >
+
+          <div>
+
+            <strong>{product.name}</strong>
+
+            <br />
+
+            <small>
+              Category: {product.category}
+            </small>
+
+          </div>
+
+          <span
+            style={{
+              background: "#f44336",
+              color: "#fff",
+              padding: "6px 12px",
+              borderRadius: "20px",
+              fontWeight: "bold",
+            }}
+          >
+            Stock: {product.stock}
+          </span>
+
+        </div>
+
+      ))
+
+    )
+  }
+
+
+</div>
+
+
+<div
+  className = "theme-card"
+  style={{
+    marginTop: "40px",
+    background: "var(--card-bg)",
+    padding: "20px",
+    borderRadius: "12px",
+    boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
+  }}
+>
+
+  <h2>🛒 Recent Orders</h2>
+
+  <hr />
+
+  {
+    recentOrders.length === 0 ? (
+
+      <p>No recent orders found.</p>
+
+    ) : (
+
+      recentOrders.map((order: any) => (
+
+        <div
+          key={order._id}
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: "12px 0",
+            borderBottom: "1px solid #eee",
+          }}
+        >
+
+          <div>
+
+            <strong>
+              {order.user?.name || "User"}
+            </strong>
+
+            <br />
+
+            <small>
+              {new Date(order.createdAt).toLocaleDateString()}
+            </small>
+
+          </div>
+
+          <div>
+
+            <span
+              style={{
+                background:
+                  order.status === "Delivered"
+                    ? "#4caf50"
+                    : order.status === "Pending"
+                    ? "#ff9800"
+                    : order.status === "Cancelled"
+                    ? "#f44336"
+                    : "#2196f3",
+                color: "#fff",
+                padding: "6px 12px",
+                borderRadius: "20px",
+                fontSize: "14px",
+              }}
+            >
+              {order.status}
+            </span>
+
+          </div>
+
+          <strong>
+            Rs. {order.totalAmount || order.total}
+          </strong>
+
+        </div>
+
+      ))
+
+    )
+  }
+
+</div>
+
       <div style={cardStyle("#4caf50")}>
         <h1>{totalUsers}</h1>
         <h3>Total Users</h3>
@@ -150,6 +360,37 @@ const revenueData = {
         <h3>Total Revenue</h3>
         <p>Total sales amount</p>
       </div>
+
+      <div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))",
+    gap: "20px",
+    marginTop: "25px",
+  }}
+>
+
+  <div style={cardStyle("#009688")}>
+    <h2>₹{averageOrderValue}</h2>
+    <p>Average Order Value</p>
+  </div>
+
+  <div style={cardStyle("#4caf50")}>
+    <h2>{deliveredOrders}</h2>
+    <p>Delivered Orders</p>
+  </div>
+
+  <div style={cardStyle("#ff9800")}>
+    <h2>{pendingOrders}</h2>
+    <p>Pending Orders</p>
+  </div>
+
+  <div style={cardStyle("#f44336")}>
+    <h2>{cancelledOrders}</h2>
+    <p>Cancelled Orders</p>
+  </div>
+
+</div>
 
     </div>
 
@@ -271,6 +512,8 @@ const revenueData = {
     <h2>Revenue Overview</h2>
     <Doughnut data={revenueData} />
   </div>
+
+  
 </div>
 
   </div>
