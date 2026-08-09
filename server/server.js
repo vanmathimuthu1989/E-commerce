@@ -24,6 +24,7 @@ const app = express();
 // __dirname replacement for ES Module
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const PORT = process.env.PORT || 5000;
 
 
 app.use(cors());
@@ -58,6 +59,6 @@ app.get("/test", (req, res) => {
 });
 
 
-app.listen(5000, () => {
-  console.log("Server running on port 5000");
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
